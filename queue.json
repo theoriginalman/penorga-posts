@@ -79,8 +79,8 @@
     "figma_id": "320:29733",
     "post_at": "2026-11-28T19:30",
     "caption": "\"Virtue can flower only when there is freedom.\"\nJiddu Krishnamurti\n\nYou cannot force goodness. You can only make room for it.\n\nFollow @penorga for more.\n\n#krishnamurti #philosophy #quotes #freedom #mindfulness",
-    "status": "failed",
-    "error": "POST 17841457730706944/media failed (400): {\"error\":{\"message\":\"API access blocked.\",\"code\":200,\"type\":\"OAuthException\",\"error_subcode\":5258005,\"fbtrace_id\":\"Akuc6eoILR0S2PTcy4bc1V1\"}}"
+    "status": "posted",
+    "note": "confirmed posted by Abi"
   },
   {
     "file": "neruda-solitude.jpg",
@@ -182,5 +182,10 @@
     "file": "saudade.mp4",
     "post_at": "2026-12-16T19:30",
     "caption": "Saudade (n.): a deep longing for someone or something you love that is gone, and may never return.\n\nSome words carry a whole feeling. This one is Portuguese.\n\nWho comes to mind when you read it?\n\nFollow @penorga for more.\n\n#saudade #words #wordoftheday #longing #feelings #poetry"
+  },
+  {
+    "file": "meliorism.mp4",
+    "post_at": "2026-12-17T19:30",
+    "caption": "Meliorism (n.): the belief that the world can get better, and that people can help make it better.\n\nNot one big fix. Many small hands.\n\nThe word comes from the Latin melior, meaning \"better\".\n\nWhat small thing did you make better today?\n\nFollow @penorga for more.\n\n#meliorism #words #wordoftheday #hope #kindness #change"
   }
 ]
