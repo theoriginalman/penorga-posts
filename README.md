@@ -4,7 +4,8 @@ Automatic posting to Instagram (@penorga).
 
 - `media/` holds the posters (.jpg/.png) and video posters (.mp4).
 - `queue.json` lists what to post, with the caption and the time (India time). After a post goes out, its status changes to `posted`.
-- Every 30 minutes GitHub checks the queue and publishes anything whose time has come.
+- GitHub checks the queue every few minutes around 7:30 pm and 9:00 am (and twice an hour otherwise).
+- A post goes out only within 30 minutes of its time (normally 7:30 pm). If that is missed, for example because GitHub started late, it is held and goes out at 9:00 am the next morning instead (or the morning after, if 9:00 am is missed too). It never goes out at odd hours. A held post gets a `missed` note in the queue.
 - The Instagram token lives in the repo secret `IG_TOKEN` (Settings → Secrets and variables → Actions). It is never stored in these files.
 
 A queue entry looks like:

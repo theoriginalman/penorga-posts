@@ -13,6 +13,8 @@ from datetime import datetime, timezone, timedelta
 API_VERSION = "v25.0"
 IST = timezone(timedelta(hours=5, minutes=30))
 QUEUE = "queue.json"
+GRACE = timedelta(minutes=30)          # how late a post may still go out in its slot
+FALLBACK_HOUR, FALLBACK_MINUTE = 9, 0  # a missed post goes out at 9:00 am (India time) instead
 REPO = os.environ.get("GITHUB_REPOSITORY", "theoriginalman/penorga-posts")
 BRANCH = os.environ.get("GITHUB_REF_NAME", "main")
 
@@ -83,6 +85,23 @@ def publish(item):
     return res["id"]
 
 
+def current_slot(when, now):
+    """Return the posting window `now` falls in, or None if this is not a time to post.
+
+    A post goes out only within GRACE of its post_at time (normally 7:30 pm).
+    If that window is missed, it goes out within GRACE of 9:00 am on a later day
+    (the next morning, or the one after if that is missed too), never at odd hours.
+    """
+    if when <= now <= when + GRACE:
+        return when
+    if now <= when + GRACE:
+        return None  # not due yet
+    fallback = now.replace(hour=FALLBACK_HOUR, minute=FALLBACK_MINUTE, second=0, microsecond=0)
+    if fallback.date() > when.date() and fallback <= now <= fallback + GRACE:
+        return fallback
+    return None
+
+
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "run"
     if mode == "check":
@@ -116,7 +135,12 @@ def main():
         when = datetime.fromisoformat(item["post_at"])
         if when.tzinfo is None:
             when = when.replace(tzinfo=IST)
-        if when > now:
+        slot = current_slot(when, now)
+        if slot is None:
+            if now > when + GRACE and item.get("missed") != when.isoformat(timespec="minutes"):
+                item["missed"] = when.isoformat(timespec="minutes")  # note it once, then wait for 9 am
+                print(f"Missed the slot for {item['file']}; it will go out at the next 9:00 am window")
+                changed = True
             continue
         try:
             media_id = publish(item)
