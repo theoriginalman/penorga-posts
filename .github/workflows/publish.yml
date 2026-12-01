@@ -4,7 +4,8 @@ on:
   schedule:
     # Times are UTC. India time = UTC + 5:30. GitHub often starts scheduled runs late,
     # so the posting windows get a run every 5 minutes.
-    - cron: "*/5 14 * * *"       # 7:30 to 8:25 pm India time (the 7:30 pm slot)
+    - cron: "30-55/5 12 * * *"   # 6:00 to 6:25 pm India time (the 6:00 pm slot)
+    - cron: "0-25/5 13 * * *"    # 6:30 to 6:55 pm India time
     - cron: "30-55/5 3 * * *"    # 9:00 to 9:25 am India time (the fallback for missed posts)
     - cron: "17,47 * * * *"      # twice an hour, for posts queued at any other time
   workflow_dispatch:

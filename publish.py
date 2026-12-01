@@ -88,7 +88,7 @@ def publish(item):
 def current_slot(when, now):
     """Return the posting window `now` falls in, or None if this is not a time to post.
 
-    A post goes out only within GRACE of its post_at time (normally 7:30 pm).
+    A post goes out only within GRACE of its post_at time (normally 6:00 pm).
     If that window is missed, it goes out within GRACE of 9:00 am on a later day
     (the next morning, or the one after if that is missed too), never at odd hours.
     """
