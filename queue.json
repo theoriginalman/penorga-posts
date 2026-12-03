@@ -86,13 +86,6 @@
     "media_id": "18092403965286496"
   },
   {
-    "file": "javaphile.jpg",
-    "post_at": "2026-12-02T18:00",
-    "caption": "Javaphile\n(n.) A person who loves to drink coffee.\n\nTag the javaphile who needs a cup before a single word.\n\nFollow @penorga for more.\n\n#wordoftheday #coffeelover #javaphile #words #logophile",
-    "figma_id": "469:26710",
-    "missed": "2026-12-02T18:00+05:30"
-  },
-  {
     "file": "rumi-lovers.jpg",
     "post_at": "2026-12-03T19:40",
     "caption": "\"Lovers don't finally meet somewhere. They're in each other all along.\"\nRumi\n\nFor the ones who felt familiar from the first hello.\n\nFollow @penorga for more.\n\n#rumi #rumiquotes #lovequotes #poetry #quotes",
@@ -109,6 +102,11 @@
     "status": "posted",
     "posted_at": "2026-12-03T19:55+05:30",
     "media_id": "17906197635371849"
+  },
+  {
+    "file": "tagore-butterfly.mp4",
+    "post_at": "2026-12-04T09:00",
+    "caption": "“The butterfly counts not months but moments, and has time enough.”\nRabindranath Tagore, Fireflies\n\nWe keep counting days, weeks, years, and still feel like there is never enough time. The butterfly lives only a few weeks, and it never seems in a hurry.\n\nWhat moment are you living in right now?\n\nFollow @penorga for more.\n\n#tagore #rabindranathtagore #fireflies #time #mindfulness #poetry #quotes"
   },
   {
     "file": "bukowski-still-got-soul.jpg",
@@ -239,5 +237,11 @@
     "file": "gibran-mirror.mp4",
     "post_at": "2026-12-27T18:00",
     "caption": "“Beauty is eternity gazing at itself in a mirror. But you are eternity and you are the mirror.”\nKahlil Gibran, The Prophet\n\nWe keep looking for beauty somewhere out there. Gibran says we are both the light and the water that holds it.\n\nWhen did you last see yourself clearly?\n\nFollow @penorga for more.\n\n#kahlilgibran #theprophet #beauty #poetry #quotes #selflove"
+  },
+  {
+    "file": "javaphile.jpg",
+    "post_at": "2026-12-28T18:00",
+    "caption": "Javaphile\n(n.) A person who loves to drink coffee.\n\nTag the javaphile who needs a cup before a single word.\n\nFollow @penorga for more.\n\n#wordoftheday #coffeelover #javaphile #words #logophile",
+    "figma_id": "469:26710"
   }
 ]
