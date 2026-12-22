@@ -1,5 +1,5 @@
 """Drafts waiting for Abi.   python drafts.py list | add FILE.mp4 KIND TITLE CAPTION.txt | mark SLUG changes|rejected | schedule SLUG
-KIND is classic, original or word. 'schedule' puts a draft in the next free 6 pm slot (the day after the last queued post)."""
+KIND is classic, original or word. 'schedule' puts a draft in the first day with no 6 pm post."""
 import json, os, shutil, sys
 from datetime import datetime, timedelta, timezone
 IST = timezone(timedelta(hours=5, minutes=30)); now = datetime.now(IST); P = "drafts/drafts.json"
@@ -21,6 +21,8 @@ elif c == "mark":
     get(a[0])["status"] = a[1]; save(P, D); print(a[0], a[1])
 elif c == "schedule":
     d = get(a[0]); assert d["status"] in ("waiting", "changes"), d["status"]; q = json.load(open("queue.json")); assert not any(e["file"] == a[0] + ".mp4" for e in q)
-    day = max(max(datetime.fromisoformat(e["post_at"]).date() for e in q), now.date()) + timedelta(days=1); at = f"{day}T18:00"
+    taken = {e["post_at"][:10] for e in q if e["post_at"][11:16] == "18:00"}; day = now.date() + timedelta(days=1)
+    while str(day) in taken: day += timedelta(days=1)
+    at = f"{day}T18:00"
     shutil.move(f"drafts/{a[0]}.mp4", f"media/{a[0]}.mp4"); q.append({"file": a[0] + ".mp4", "post_at": at, "caption": d["caption"]}); q.sort(key=lambda e: e["post_at"]); save("queue.json", q)
     d["status"], d["post_at"] = "scheduled", at; save(P, D); print("scheduled", a[0], day.strftime("%a %d %b %Y"), "6 pm")
