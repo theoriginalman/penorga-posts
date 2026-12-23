@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-23T01:15+05:30",
+ "updated": "2026-12-23T16:53+05:30",
  "followers": {
   "2026-12-23": 641
  },
- "views_error": "GET 18108819473383257/insights failed (400): {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A1rJKlDHBcg8bW3pZS64rzK\"}}",
+ "views_error": "GET 18108819473383257/insights failed (400): {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AXXj-UOjvlgavnqoZORAdDG\"}}",
  "posts": [
   {
    "id": "18108819473383257",
@@ -37,7 +37,7 @@
    "title": "Meliorism (n.): the belief that the world can get better, and that people can help make it",
    "posted": "2026-12-20T03:31:12+0000",
    "type": "REELS",
-   "likes": 6,
+   "likes": 7,
    "comments": 0,
    "link": "https://www.instagram.com/reel/DhJ8TK4Biag/"
   },
