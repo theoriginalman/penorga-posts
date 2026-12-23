@@ -16,8 +16,8 @@ TR=E.copy(); TR[...,3]*=tk
 tl=(ex<118+(ey-430)*.03)*sm(428,431,ey)*(ey<720); TA=E.copy(); TA[...,3]*=tl
 BO=E.copy(); BO[...,3]*=(1-tl)*(1-(tk>.02)*sm(412,421,ey)*(ex>835))*(1-tk*sm(425,440,ey))*(1-sm(807,809.5,ex)*sm(436,441,ey))
 B=quote_poster(["\u201cThere is no charm equal","to tenderness of heart.\u201d"],"Jane Austen",y=315)
-K=.72; GND=1216.; OX=78.                        # elephant: screen = OX+K*x , GND+K*(y-862)
-KD=.85; DFX=862.                                # duckling's feet
+K=.78; GND=1222.; OX=96.                        # elephant: screen = OX+K*x , GND+K*(y-862)
+KD=.47; DFX=872.                                # duckling's feet
 rm=lambda q,u,v:cv2.remap(q,u.astype(np.float32),v.astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT,borderValue=(0,0,0,0))
 yy0,xx0=np.mgrid[0:H,0:W].astype(np.float32)
 def shade(F,cx,w,g,h=7.,dy=1.):
@@ -43,7 +43,7 @@ def field(x,y,th,L,box):
     return up(S),up(N)
 # ---- elephant's head: turns a little about the neck, taking the trunk with it
 PIV=np.array([655.,300.])
-def head(t): return math.radians(key(t,[(0,0),(1.7,0),(2.3,1.5),(4.2,7.5),(9.3,7.5),(11.4,0),(12,0)])+.35*breath(t)*(1-.5*hold(t))+ring(t,TOUCH,.5,.35,9)*(t<LET))
+def head(t): return math.radians(key(t,[(0,0),(1.7,0),(2.3,1.5),(4.2,11),(9.3,11),(11.4,0),(12,0)])+.35*breath(t)*(1-.5*hold(t))+ring(t,TOUCH,.5,.35,9)*(t<LET))
 def scr(p): return np.array([OX+K*p[0],GND+K*(p[1]-862)])
 def base_pt(a,p=(850.,404.)):
     d=np.array(p)-PIV; c,s=math.cos(a),math.sin(a); return scr(PIV+np.array([c*d[0]-s*d[1],s*d[0]+c*d[1]]))
@@ -72,20 +72,21 @@ def dspr(t):
     ln=np.clip(ln*.8+lc*.85,0,1)[...,None]; s[...,:3]=s[...,:3]*(1-ln)+np.array((92,62,34),np.float32)*ln
     return s
 def draw_duck(F,t):
-    x,y,th,tip,nod,sh=duck(t); sv=pulse(t,9.95,10.2,10.5,10.85); bx=(650,1060,900,1240); S,N=field(x,y,th,LD,bx); v=np.clip(S/LD,0,1)
+    x,y,th,tip,nod,sh=duck(t); sv=pulse(t,9.95,10.2,10.5,10.85); bx=(740,980,1040,1240); S,N=field(x,y,th,LD,bx); v=np.clip(S/LD,0,1)
     puff=1+(.012+.020*hold(t))*breath(t)*np.sin(np.pi*np.clip((v-.12)/.62,0,1))+.05*sv*np.sin(np.pi*v)+.03*hold(t)*np.sin(np.pi*np.clip((v-.12)/.62,0,1))
-    over(F,rm(dspr(t),SX-N/puff/KD-DX0,SY-S/KD-DY0),bx[0],bx[2])
+    q=dspr(t); al=q[...,3:]/255; q=cv2.resize(np.dstack([q[...,:3]*al,q[...,3:]]),(145,165),interpolation=cv2.INTER_AREA)   # half size first, so small feathers stay smooth
+    q=rm(q,(SX-N/puff/KD-DX0+.5)/2-.5,(SY-S/KD-DY0+.5)/2-.5); q[...,:3]/=np.maximum(q[...,3:]/255,1e-3); over(F,q,bx[0],bx[2])
 # ---- the trunk
 LT=376.*K; U=np.linspace(0,1,141)
 CH=(1266.,672.)                                 # under the duckling's chin, where the trunk goes
 def tth(a,b0,b1,b2): return a*-1+np.radians(b0)*sm(.05,.40,U)+np.radians(b1)*sm(.25,.85,U)+np.radians(b2)*sm(.66,1.,U)
-AT=112                                           # this point of the trunk carries the chin
+AT=128                                           # this point of the trunk carries the chin
 def tpose(t,b,L): a=head(t); P=base_pt(a); th=tth(a,*b); x,y=spine(P,th,L); return x,y,th
 def solve(t):
     c=dpt(t,CH); b=np.array([18.,70.]); 
-    def f(z): x,y,th=tpose(t,(z[0],z[1],HB2),LT*HL); w=24*K; return np.array([x[AT]+w*math.cos(th[AT]),y[AT]-w*math.sin(th[AT])])-c+np.array([HDX,HDY])
+    def f(z): x,y,th=tpose(t,(z[0],z[1],HB2),LT*HL); w=18*K; return np.array([x[AT]+w*math.cos(th[AT]),y[AT]-w*math.sin(th[AT])])-c+np.array([HDX,HDY])
     o=least_squares(lambda z:np.r_[f(z),.004*(z-b)],b,bounds=([-10,-20],[80,140])); return o.x,np.abs(f(o.x)).max()
-HB2,HL,HDX,HDY=45.,1.12,0.,0.
+HB2,HL,HDX,HDY=55.,1.16,0.,0.
 def cover(t): return key(t,[(0,0),(2.35,0),(4.12,1),(9.35,1),(11.3,0),(12,0)])
 def trunk(t):
     c=cover(t); p=TAU*t/DUR; rest=np.array([1.6*math.sin(2*p)+2.2*pulse(t,.9,1.4,1.7,2.3),3.0*math.sin(2*p-.7),4*math.sin(2*p-1.4)+6])
@@ -94,10 +95,11 @@ def trunk(t):
     wav=math.sin(math.pi*c)*(1 if t<6 else .8); lag=np.array([-3*wav,-16*wav*(1 if t<6 else .2),(-26 if t<6 else 30)*wav])
     b=rest*(1-c)+h*c+lag; return tpose(t,b,LT*(1+(HL-1)*c))
 def draw_trunk(F,t):
-    x,y,th=trunk(t); L=LT*(1+(HL-1)*cover(t)); bx=(560,930,840,1230); S,N=field(x,y,th,L,bx); S=S-(L-LT)*np.clip((S/L-.07)/.93,0,1)
+    x,y,th=trunk(t); L=LT*(1+(HL-1)*cover(t)); bx=(620,960,840,1240); S,N=field(x,y,th,L,bx); S=S-(L-LT)*np.clip((S/L-.07)/.93,0,1)
     u,v=850+N/K,404+S/K; q=rm(TR,u-EX0,v-EY0); q[...,3]*=(v>403.5); over(F,q,bx[0],bx[2])
 # ---- the rest of the elephant
-yb,xb=np.mgrid[640:1240,60:800].astype(np.float32); BU,BV=(xb-OX)/K,(yb-GND)/K+862
+BY0=630
+yb,xb=np.mgrid[BY0:1250,60:840].astype(np.float32); BU,BV=(xb-OX)/K,(yb-GND)/K+862
 def espr(t):
     c=key(t,[(0,.18),(2.0,.05),(2.5,.05),(4.8,.52),(9.0,.52),(10.2,.18),(12,.18)]); c=max(c,pulse(t,1.72,1.82,1.86,1.98),pulse(t,6.55,6.75,6.9,7.15))
     s=BO.copy(); y0,y1,x0,x1=200,260,740,810; X,Y=ex[y0:y1,x0:x1]-809.5,ey[y0:y1,x0:x1]-325.
@@ -114,16 +116,16 @@ def draw_body(F,t):
     e=np.clip((722-u)/205,0,1)**1.3*(1-sm(0,95,np.maximum(0,515-u)))*sm(120,235,v)*(1-sm(455,530,v)); A=ear(t); u=u-A*e; v=v+.25*A*e
     br=breath(t); v=v+2.4*br*np.exp(-(((u-330)/190)**2+((v-215)/95)**2)); v=v-3.0*br*np.exp(-(((u-400)/110)**2+((v-590)/60)**2))
     tb=np.clip((v-430)/270,0,None); p=TAU*t/DUR; sw=(9*np.sin(3*p-1.4*tb)-5)*tb**1.4+5*tb**1.4
-    over(F,rm(TA,u+sw-EX0,v-EY0),60,660); over(F,rm(espr(t),u-EX0,v-EY0),60,660)
+    over(F,rm(TA,u+sw-EX0,v-EY0),60,BY0); over(F,rm(espr(t),u-EX0,v-EY0),60,BY0)
 BGD=B.copy()
 for cx,w,g in ((168,60,.42),(312,58,.36),(574,56,.42),(672,46,.34)): shade(BGD,OX+K*cx,w,g,9.,4. if cx in (168,574) else -2.)
 def frame(t):
-    t=t%DUR; F=BGD.copy(); lean=(duck(t)[3])/19; shade(F,DFX-4-10*lean,40+12*max(0,lean),.34,6.)
+    t=t%DUR; F=BGD.copy(); lean=(duck(t)[3])/19; shade(F,DFX-2-6*lean,25+7*max(0,lean),.34,4.5)
     draw_body(F,t); draw_trunk(F,t); draw_duck(F,t); return np.clip(F,0,255).astype(np.uint8)
 if __name__=="__main__":
     if sys.argv[1]=="p":
         print("chin",dpt(6,CH),base_pt(head(6)),LT*HL); print("chin error",[round(solve(x)[1],3) for x in (4.3,5,6.5,8,8.9)],solve(6)[0],"bend",trunk(6)[2][-1]*57.3)
         check(frame,[.2,1.4,6.0]); T=[1.4,1.65,2.6,3.0,3.4,3.7,4.0,4.27,4.6,7,9.1,9.5,10.0,10.4,11,11.6]
         Image.fromarray(np.vstack([np.hstack([cv2.resize(frame(x)[670:1250,60:1040],(490,290),interpolation=cv2.INTER_AREA) for x in T[i:i+4]]) for i in range(0,16,4)])).save("z.png")
-        Image.fromarray(frame(6)[820:1240,500:1040]).resize((1620,1260),Image.LANCZOS).save("e.png")
+        Image.fromarray(frame(6)[830:1250,500:1040]).resize((1620,1260),Image.LANCZOS).save("e.png")
     else: run(frame,"ele.wav","tenderness-elephant.mp4")
