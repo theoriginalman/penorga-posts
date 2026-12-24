@@ -62,8 +62,10 @@ def prepare(item):
     caption = item.get("caption", "")
     if item["file"].lower().endswith((".mp4", ".mov")):
         # Videos go up as a Reel, uploaded straight from the repo (no public link needed).
-        c = call("POST", f"{USER_ID}/media",
-                 {"media_type": "REELS", "upload_type": "resumable", "caption": caption, "share_to_feed": "true"})
+        params = {"media_type": "REELS", "upload_type": "resumable", "caption": caption, "share_to_feed": "true"}
+        if item.get("cover_ms"):  # moment of the video to use as the cover, in milliseconds
+            params["thumb_offset"] = str(int(item["cover_ms"]))
+        c = call("POST", f"{USER_ID}/media", params)
         cid = c["id"]
         size = os.path.getsize(path)
         with open(path, "rb") as f:
