@@ -13,6 +13,7 @@ if c == "list":
         print(d["slug"], "|", d["kind"], "|", d["title"], "|", d["status"], f"| {age:.0f} h ago")
     r = ["classic", "original", "classic", "word"]; made = [d["kind"] for d in D if d["status"] != "rejected"]
     print("NEXT KIND:", r[len(made) % 4])
+    print("BEFORE CHOOSING: read claude/do-not-suggest.md and claude/book-page-style.md in the Project. Never make a burning book or burning page.")
 elif c == "add":
     f, kind, title, cap = a; assert kind in ("classic", "original", "word"); slug = os.path.basename(f)[:-4]; cap = open(cap, encoding="utf-8").read().strip()
     assert "\u2014" not in cap and "\u2013" not in cap, "no long dashes"; q = json.load(open("queue.json")); assert not any(e["file"] == slug + ".mp4" for e in q)
