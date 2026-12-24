@@ -7,8 +7,8 @@ def font(s):
     for p in (f"{T}/fonts/CrimsonText-Regular.ttf","/usr/share/fonts/truetype/google-fonts/ofl/crimsontext/CrimsonText-Regular.ttf"):
         if os.path.exists(p): return ImageFont.truetype(p,s)
     raise FileNotFoundError("CrimsonText-Regular.ttf")
-def still(painting,crop,lines,author,out,gamma=1.):
-    im=Image.new("RGB",(1080,1350),(250,247,240)); d=ImageDraw.Draw(im); y=250 if author else 278
+def still(painting,crop,lines,author,out,gamma=1.,y=None):
+    im=Image.new("RGB",(1080,1350),(250,247,240)); d=ImageDraw.Draw(im); y=y or (250 if author else 278)
     for l in lines:
         assert d.textlength(l,font=font(54),features=["-liga"])<952,l
         d.text((540,y),l,font=font(54),fill=INK,anchor="ms",features=["-liga"]); y+=68
