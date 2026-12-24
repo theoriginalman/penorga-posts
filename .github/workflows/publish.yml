@@ -7,6 +7,7 @@ on:
     - cron: "30-55/5 12 * * *"   # 6:00 to 6:25 pm India time (the 6:00 pm slot)
     - cron: "0-25/5 13 * * *"    # 6:30 to 6:55 pm India time
     - cron: "30-55/5 3 * * *"    # 9:00 to 9:25 am India time (the fallback for missed posts)
+    - cron: "30-55/5 15 25 12 *"  # 9:00 to 9:25 pm India time, 25 December only (Christmas post)
     - cron: "17,47 * * * *"      # twice an hour, for posts queued at any other time
   workflow_dispatch:
     inputs:
