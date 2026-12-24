@@ -19,5 +19,12 @@ def still(painting,crop,lines,author,out,gamma=1.,y=None):
     im.paste(Image.new("RGB",a.size,INK),(x,1240),a)
     d.rectangle((x-40-130,1261,x-41,1262),fill=INK); d.rectangle((x+a.width+40,1261,x+a.width+169,1262),fill=INK)
     im.save(out)
+def free(painting,lines,author,out,width=1100,cy=838,y=None):
+    """No frame: paint on bare paper goes straight onto the page. The painting's own paper is divided out."""
+    im=Image.new("RGB",(1080,1350),(250,247,240)); im.save(out); still(painting,(0,0,1536,1024),lines,author,out,1.,y); pg=np.asarray(Image.open(out).convert("RGB"),np.float32).copy(); pg[540:1190]=(250,247,240)
+    r=np.asarray(Image.open(painting).convert("RGB"),np.float32); pap=np.median(np.concatenate([r[:60].reshape(-1,3),r[-60:].reshape(-1,3)]),0); q=np.clip(r/pap,0,1.08); d=np.clip((1-q.min(2)-.035)/.05,0,1)[...,None]; q=1-(1-q)*d
+    h=round(width*r.shape[0]/r.shape[1]); q=np.stack([np.asarray(Image.fromarray(q[...,i]).resize((width,h),Image.LANCZOS)) for i in range(3)],2); x0,y0=540-width//2,cy-h//2
+    a=max(0,x0),max(0,y0); b=min(1080,x0+width),min(1350,y0+h); pg[a[1]:b[1],a[0]:b[0]]*=q[a[1]-y0:b[1]-y0,a[0]-x0:b[0]-x0]
+    Image.fromarray(np.clip(pg,0,255).astype(np.uint8)).save(out)
 if __name__=="__main__":
     still("desk_raw.png",(236,157,1536,1024),["If I loved you less, I might be able","to talk about it more."],"Jane Austen","Penorga_If_I_Loved_You_Less.png",.92)
