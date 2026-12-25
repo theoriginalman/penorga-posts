@@ -1,11 +1,30 @@
 {
- "updated": "2026-12-24T16:53+05:30",
+ "updated": "2026-12-25T16:57+05:30",
  "followers": {
   "2026-12-23": 641,
-  "2026-12-24": 639
+  "2026-12-24": 639,
+  "2026-12-25": 638
  },
- "views_error": "GET 18140619805806018/insights failed (400): {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Age6489y1ZjtKSpUW5dWOFX\"}}",
+ "views_error": "GET 18092599382545536/insights failed (400): {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AOVCdjN5tgDMsagSJMlUjUG\"}}",
  "posts": [
+  {
+   "id": "18092599382545536",
+   "title": "Apricity (n.): the warmth of the sun on a cold winter day.",
+   "posted": "2026-12-25T03:31:20+0000",
+   "type": "REELS",
+   "likes": 6,
+   "comments": 0,
+   "link": "https://www.instagram.com/reel/DhW0TyzB_3i/"
+  },
+  {
+   "id": "18391854937237047",
+   "title": "Lambent (LAM-buhnt), adjective",
+   "posted": "2026-12-24T12:31:23+0000",
+   "type": "REELS",
+   "likes": 5,
+   "comments": 0,
+   "link": "https://www.instagram.com/reel/DhVNStKITKA/"
+  },
   {
    "id": "18140619805806018",
    "title": "“Beauty is eternity gazing at itself in a mirror. But you are eternity and you are the mir",
@@ -20,7 +39,7 @@
    "title": "Sillage (n.): the trail of scent someone leaves behind after they’ve gone.",
    "posted": "2026-12-22T12:31:13+0000",
    "type": "REELS",
-   "likes": 3,
+   "likes": 4,
    "comments": 0,
    "link": "https://www.instagram.com/reel/DhQDsIVyaBj/"
   },
@@ -527,24 +546,6 @@
    "likes": 36,
    "comments": 1,
    "link": "https://www.instagram.com/p/CvPidpdIl7c/"
-  },
-  {
-   "id": "17844136980033711",
-   "title": "The winds and waves are always on the side of the ablest navigators. ",
-   "posted": "2023-07-23T13:29:17+0000",
-   "type": "FEED",
-   "likes": 42,
-   "comments": 3,
-   "link": "https://www.instagram.com/p/CvCqUiVoCxK/"
-  },
-  {
-   "id": "17944476056562825",
-   "title": "They were so close to each other that they preferred death to separation.",
-   "posted": "2023-07-22T13:46:09+0000",
-   "type": "FEED",
-   "likes": 38,
-   "comments": 6,
-   "link": "https://www.instagram.com/p/CvAHdQ-o2r_/"
   }
  ]
 }
