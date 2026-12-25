@@ -17,7 +17,7 @@ def still(painting,crop,lines,author,out,gamma=1.,y=None):
     im.paste(p.point([int(255*(i/255)**gamma+.5) for i in range(256)]*3),(64,548))
     a=Image.open(f"{T}/logo.png").getchannel("A").point([max(0,min(255,int((i-45)*255/190))) for i in range(256)]); a=a.crop(a.getbbox()); x=(1080-a.width)//2
     im.paste(Image.new("RGB",a.size,INK),(x,1240),a)
-    d.rectangle((x-40-130,1261,x-41,1262),fill=INK); d.rectangle((x+a.width+40,1261,x+a.width+169,1262),fill=INK)
+    # the logo stands alone, with no lines beside it (Abi, 25 Dec 2026)
     im.save(out)
 def free(painting,lines,author,out,width=1100,cy=838,y=None):
     """No frame: paint on bare paper goes straight onto the page. The painting's own paper is divided out."""
