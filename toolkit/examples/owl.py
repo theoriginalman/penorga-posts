@@ -51,7 +51,7 @@ def owlpose(t):
     i=int(round(t*FPS))%NF; gx,gy=GE[i]; hx,hy=GH[i]; p=TAU*t/DUR
     hit=t-HIT; ring=(math.exp(-hit/.28)*math.sin(11*hit) if 0<hit<3 else 0.)
     gu=pulse(t,8.0,8.5,9.1,9.9)
-    tilt=key(t,[(0,2),(.5,2),(1.3,-5),(1.9,-5),(2.6,6),(3.1,6),(3.9,-4),(4.6,-6),(5.4,0),(6.0,0),(7.05,0),(7.5,5.5),(8.0,5.5),(8.6,-3),(9.4,-3),(10.2,0),(11.0,3),(12,2)])
+    tilt=key(t,[(0,2),(.5,2),(1.3,-5),(1.9,-5),(2.6,6),(3.1,6),(3.9,-4),(4.6,-6),(5.4,0),(6.0,0),(7.05,0),(7.5,5.5),(8.0,5.5),(8.75,-5),(9.4,-4),(10.2,0),(11.0,3),(12,2)])
     return dict(gx=6.0*gx,gy=5.2*gy,fx=17*hx,fy=13*hy,tilt=math.radians(tilt+.5*math.sin(3*p)),bob=9*ring+4*hy+3*gu-3*pulse(t,6.3,6.6,7.0,7.3),puff=.010*math.sin(4*p)+.030*pulse(t,5.98,6.15,6.4,7.0)+.012*gu,ruf=gu,
         lid=max(.13+.0*gu,.34*pulse(t,7.15,7.4,8.0,8.2),.40*pulse(t,8.05,8.35,9.0,9.5),pulse(t,.50,.60,.62,.76),pulse(t,3.42,3.52,3.54,3.68),pulse(t,7.12,7.24,7.28,7.44),pulse(t,10.05,10.28,10.5,10.8))*(1-pulse(t,6.02,6.14,6.8,7.0)),wide=pulse(t,6.02,6.14,6.7,7.1))
 def crown(P,p=(337.,40.)):
@@ -62,7 +62,7 @@ def draw_owl(F,t,P):
     rr=((u-334)/118)**2+((v-122)/92)**2; f=np.clip(1-rr,0,1)**2; u=u-P["fx"]*f; v=v-P["fy"]*f
     tor=sm(170,300,v)*(1-sm(420,500,v)); u=u-(u-332)*P["puff"]*tor*2.2
     if P["ruf"]>.001:    # the wind runs through the feathers from left to right
-        q=P["ruf"]*body*sm(30,110,v); u=u-q*(2.6*np.sin(v/12+u/40-TAU*3*t)*sm(60,150,np.abs(u-334))+4*sm(500,120,v)*1.); v=v-q*2.4*np.sin(u/19-TAU*3*t+v/40)
+        q=P["ruf"]*body*sm(30,110,v); u=u-q*(2.6*np.sin(v/12+u/40+TAU*3*t)*sm(60,150,np.abs(u-334))-5*sm(500,120,v)); v=v-q*2.4*np.sin(u/19+TAU*3*t+v/40)
     q=cv2.remap(eyes(P["gx"],P["gy"],P["lid"],P["wide"]),(u-20).astype(np.float32),(v-20).astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT,borderValue=(0,0,0,0)); put(F,q,BX0,BY0)
 # ---------------------------------------------------------------- rake lying on the ground
 def rake():
@@ -93,7 +93,7 @@ L=[dict(i=a,x=float(b),y=float(c),yaw=d,t=e*beat,D=rng.uniform(2.2,2.7),y0=rng.u
 L[0]["D"]=1.9; L[1]["D"]=2.0
 def state(l,t):
     """x,y,yaw,pitch,roll,height above ground (0..1), or None when it is off the page"""
-    u=(t-l["t"]+1.2)%DUR-1.2; go=(8.12+(l["x"]-540)/1500+l["j"]-l["t"]+1.2)%DUR-1.2    # seconds since landing; when the wind takes it
+    u=(t-l["t"]+1.2)%DUR-1.2; go=(8.12+(1000-l["x"])/1500+l["j"]-l["t"]+1.2)%DUR-1.2    # seconds since landing; when the wind takes it
     if u>go+1.3: u-=DUR
     if u<0:
         s=1+u/l["D"]; 
@@ -102,11 +102,11 @@ def state(l,t):
         x=l["x"]+(l["x0"]-l["x"])*r**1.35+30*e*sw; y=l["y"]+(l["y0"]-l["y"])*r**1.12-13*e*math.cos(2*(l["w"]*u+l["ph"]))-0*e
         return x,y,l["yaw"]+l["sp"]*r*1.5,68-e*(34+20*math.sin(l["w"]*u+l["ph"]+.9)),l["tl"]*(1-e)+e*36*math.cos(l["w"]*u+l["ph"]),r
     if u<go:
-        w=math.exp(-u/.16)*math.sin(16*u)*9 if u<1.2 else 0.; tr=float(sm(go-.45,go,u)); return l["x"],l["y"]-1.5*tr,l["yaw"],68-w-7*tr*(1+math.sin(38*u+l["ph"])),l["tl"]-tr*5*(1+math.sin(31*u+l["ph"])),0.
+        w=math.exp(-u/.16)*math.sin(16*u)*9 if u<1.2 else 0.; tr=float(sm(go-.45,go,u)); return l["x"],l["y"]-1.5*tr,l["yaw"],68-w-7*tr*(1+math.sin(38*u+l["ph"])),l["tl"]+tr*5*(1+math.sin(31*u+l["ph"])),0.
     v=u-go
     if v>1.7: return None
-    x=l["x"]+60*v+640*v*v; e=float(sm(0,.35,v)); h=min(1.,v/1.1)
-    return x,l["y"]-(95+70*math.sin(l["ph"]))*float(sm(0,.95,v))-14*e*math.sin(9*v+l["ph"]),l["yaw"]+l["sp"]*2.6*v*v**.4,68-e*(30+24*math.sin(8*v+l["ph"])),l["tl"]*(1-e)+e*38*math.sin(7*v+l["ph"]),h
+    x=l["x"]-90*v-760*v*v; back=l["y"]<1180; e=float(sm(0,.35,v)); h=min(1.,v/1.1)
+    return x,l["y"]-((250 if back else 100)+70*math.sin(l["ph"]))*float(sm(0,.85,v))-14*e*math.sin(9*v+l["ph"]),l["yaw"]+l["sp"]*2.6*v*v**.4,68-e*(30+24*math.sin(8*v+l["ph"])),l["tl"]*(1-e)+e*38*math.sin(7*v+l["ph"]),h
 HL=dict(i=7,D=2.9,y0=600.,x0=1180.,yaw=-28.,sc=.40)
 def hatstate(t,P):
     cx,cy=crown(P); u=t-HIT; go=2.42
@@ -115,7 +115,7 @@ def hatstate(t,P):
     if 0<=u<go:
         w=math.exp(-u/.2)*math.sin(14*u)*8; tr=float(sm(go-.5,go,u)); return cx,cy,HL["yaw"]+math.degrees(P["tilt"]),46-w-8*tr*(1+math.sin(34*u)),6+w-5*tr,-.17
     v=u-go
-    if 0<=v<1.7: e=float(sm(0,.3,v)); return cx+70*v+700*v*v,cy-46*math.sin(min(v,1.2)*2.2)+6*e*math.sin(8*v),HL["yaw"]+230*v**1.4,46-e*(24+20*math.sin(8*v)),6+e*34*math.sin(7*v),-.17+.47*e
+    if 0<=v<1.7: e=float(sm(0,.3,v)); return cx-60*v-620*v*v,cy-46*math.sin(min(v,1.2)*2.2)+6*e*math.sin(8*v),HL["yaw"]+230*v**1.4,46-e*(24+20*math.sin(8*v)),6+e*34*math.sin(7*v),-.17+.47*e
     return None
 # ---------------------------------------------------------------- where the owl looks
 EYEP=np.array((266.,712.))
@@ -123,9 +123,9 @@ def target(t):
     g=lambda k:(lambda s:None if s is None else (s[0],s[1]))(state(L[k],t))
     for a,b,k in ((0,.42,2),(.62,1.62,4),(1.85,2.85,6),(3.1,3.92,8),(4.05,4.75,11),(11.0,11.55,0)):
         if a<=t<b: return g(k)
-    if 9.95<=t<10.9 or 5.45<=t<6.05 or 7.2<=t<8.15: return None                            # straight at us
+    if 10.15<=t<10.9 or 5.45<=t<6.05 or 7.2<=t<8.15: return None                            # straight at us
     if 6.05<=t<7.2: return (EYEP[0]+20,EYEP[1]-330)                                          # what is on my head
-    if 8.15<=t<9.4: return (min(1080,620+520*(t-8.15)),1080)                                 # there it goes
+    if 8.15<=t<9.85: k=float(sm(9.5,9.85,t)); return (max(-260,820-1150*max(0,t-8.25))*(1-k)+740*k,1060+130*k)                                 # there it goes
     return (740,1190)
 def gaze():
     G=np.zeros((NF,2))
@@ -155,8 +155,12 @@ def frame(t):
         if h>0:
             blob(F,x,l["y"]+4,44,13,.26*max(0.,1-2.2*h)**1.0); air.append((n,s)); continue
         q=rest(n) if still else leaf(l["i"],x,y,ya,pi_,ro,l["cu"],l["sc"]); shadow(F,*q,.36); put(F,*q)
+    fly=lambda n,s:put(F,*leaf(L[n]["i"],*s[:5],L[n]["cu"],L[n]["sc"]))
+    for n,s in air:
+        if L[n]["y"]<1180: fly(n,s)
     draw_owl(F,t,P)
-    for n,(x,y,ya,pi_,ro,h) in air: l=L[n]; put(F,*leaf(l["i"],x,y,ya,pi_,ro,l["cu"],l["sc"]))
+    for n,s in air:
+        if L[n]["y"]>=1180: fly(n,s)
     s=hatstate(t,P)
     if s:
         x,y,ya,pi_,ro,cu=s; q=leaf(HL["i"],x,y,ya,pi_,ro,cu,HL["sc"])
@@ -167,5 +171,5 @@ if __name__=="__main__":
     if sys.argv[1]=="p":
         check(frame,[0,5.2,6.6]); T=[.1,1.2,2.4,3.6,4.4,5.3,5.9,6.4,7.2,7.8,8.4,8.8,9.2,10.3,11.2,11.8]
         Image.fromarray(np.vstack([np.hstack([cv2.resize(frame(x)[560:1290],(540,365),interpolation=cv2.INTER_AREA) for x in T[i:i+4]]) for i in range(0,16,4)])).save("z.png")
-        Image.fromarray(np.hstack([cv2.resize(frame(x)[620:860,150:390],(480,480),interpolation=cv2.INTER_CUBIC) for x in (6.5,7.8,10.18,10.4)])).save("e.png"); Image.fromarray(frame(5.9)).save("f.png"); Image.fromarray(np.vstack([np.hstack([frame(x)[600:1290] for x in z]) for z in ((8.35,8.7),(9.0,9.3))])).save("g.png")
+        Image.fromarray(np.hstack([cv2.resize(frame(x)[620:860,150:390],(480,480),interpolation=cv2.INTER_CUBIC) for x in (6.5,7.8,10.18,10.4)])).save("e.png"); Image.fromarray(frame(5.9)).save("f.png"); Image.fromarray(np.vstack([np.hstack([frame(x)[600:1290] for x in z]) for z in ((8.5,8.8),(9.0,9.25))])).save("g.png")
     else: run(frame,"owl.wav","owl-likes-work.mp4")
