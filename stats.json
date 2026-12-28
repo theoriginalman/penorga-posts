@@ -1,20 +1,39 @@
 {
- "updated": "2026-12-27T16:35+05:30",
+ "updated": "2026-12-28T18:27+05:30",
  "followers": {
   "2026-12-23": 641,
   "2026-12-24": 639,
   "2026-12-25": 638,
   "2026-12-26": 639,
-  "2026-12-27": 638
+  "2026-12-27": 638,
+  "2026-12-28": 639
  },
- "views_error": "GET 18115064183523676/insights failed (400): {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AF26DpnkuO2fjqKE4luG7PC\"}}",
+ "views_error": "GET 18043016885902922/insights failed (400): {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AWiLOnyON5RAoan5XrP_XVv\"}}",
  "posts": [
+  {
+   "id": "18043016885902922",
+   "title": "You spend your entire life gathering guests for your funeral.",
+   "posted": "2026-12-28T12:31:15+0000",
+   "type": "REELS",
+   "likes": 5,
+   "comments": 0,
+   "link": "https://www.instagram.com/reel/Dhfgehiuy6j/"
+  },
+  {
+   "id": "18345791737277774",
+   "title": "“Sundays kill more men than bombs.”",
+   "posted": "2026-12-27T12:31:33+0000",
+   "type": "REELS",
+   "likes": 4,
+   "comments": 1,
+   "link": "https://www.instagram.com/reel/Dhc7tJyhR8F/"
+  },
   {
    "id": "18115064183523676",
    "title": "I’m not overthinking. I’m just thinking about it from every angle, at 3 AM, alone.",
    "posted": "2026-12-27T03:31:34+0000",
    "type": "REELS",
-   "likes": 9,
+   "likes": 10,
    "comments": 0,
    "link": "https://www.instagram.com/reel/Dhb95pBsFoK/"
   },
@@ -23,7 +42,7 @@
    "title": "We have more ways to talk than ever, and less to say to each other.",
    "posted": "2026-12-26T12:31:24+0000",
    "type": "REELS",
-   "likes": 5,
+   "likes": 6,
    "comments": 0,
    "link": "https://www.instagram.com/reel/DhaW46nvd9L/"
   },
@@ -530,24 +549,6 @@
    "likes": 38,
    "comments": 0,
    "link": "https://www.instagram.com/p/CyGWxIzRF1g/"
-  },
-  {
-   "id": "17978937668579662",
-   "title": "Life is what happens to us while we are making other plans.",
-   "posted": "2023-10-06T13:22:02+0000",
-   "type": "FEED",
-   "likes": 35,
-   "comments": 5,
-   "link": "https://www.instagram.com/p/CyDxHCPxCLF/"
-  },
-  {
-   "id": "18058978048454549",
-   "title": "It is rather exciting ",
-   "posted": "2023-09-17T05:17:19+0000",
-   "type": "FEED",
-   "likes": 31,
-   "comments": 0,
-   "link": "https://www.instagram.com/p/CxR-iPGre9S/"
   }
  ]
 }
