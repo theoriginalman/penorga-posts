@@ -1,21 +1,22 @@
 {
- "updated": "2026-12-28T18:27+05:30",
+ "updated": "2026-12-29T17:51+05:30",
  "followers": {
   "2026-12-23": 641,
   "2026-12-24": 639,
   "2026-12-25": 638,
   "2026-12-26": 639,
   "2026-12-27": 638,
-  "2026-12-28": 639
+  "2026-12-28": 639,
+  "2026-12-29": 639
  },
- "views_error": "GET 18043016885902922/insights failed (400): {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AWiLOnyON5RAoan5XrP_XVv\"}}",
+ "views_error": "GET 18043016885902922/insights failed (400): {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ASkc_DKwy9wk2dgqNzjF6Pg\"}}",
  "posts": [
   {
    "id": "18043016885902922",
    "title": "You spend your entire life gathering guests for your funeral.",
    "posted": "2026-12-28T12:31:15+0000",
    "type": "REELS",
-   "likes": 5,
+   "likes": 6,
    "comments": 0,
    "link": "https://www.instagram.com/reel/Dhfgehiuy6j/"
   },
@@ -24,7 +25,7 @@
    "title": "“Sundays kill more men than bombs.”",
    "posted": "2026-12-27T12:31:33+0000",
    "type": "REELS",
-   "likes": 4,
+   "likes": 5,
    "comments": 1,
    "link": "https://www.instagram.com/reel/Dhc7tJyhR8F/"
   },
