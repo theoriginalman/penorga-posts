@@ -51,12 +51,13 @@ def over(img, spr, x0, y0):
     h, w = spr.shape[:2]; a = spr[..., 3:] / 255; img[y0:y0 + h, x0:x0 + w] = img[y0:y0 + h, x0:x0 + w] * (1 - a) + spr[..., :3] * a
 
 def check(frame, times, out="check.png"):
-    d = float(np.abs(frame(0).astype(np.float32) - frame(DUR)).mean()); assert d < .01, f"loop does not close: {d}"
+    f0 = frame(0).astype(np.float32); d = float(np.abs(f0 - frame(DUR - 1e-6)).max())   # just before the end, because frame(DUR) wraps to frame(0) and always matches
+    assert d < 12, f"loop does not close: {d}"
     Image.fromarray(np.vstack([np.hstack([cv2.resize(frame(t), (540, 675), interpolation=cv2.INTER_AREA) for t in times[i:i + 3]]) for i in range(0, len(times) // 3 * 3, 3)])).save(out)
-def run(frame, score, out):
+def run(frame, score, out, crf=11):   # low crf, no mbtree: otherwise painted texture flickers where the loop restarts
     tmp = out.replace(".mp4", "_tmp.mp4")
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", score,
-        "-map", "0:v", "-map", "1:a", "-shortest", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", "-x264-params", f"ipratio=1.0:pbratio=1.0:keyint={int(DUR*FPS)}",
+        "-map", "0:v", "-map", "1:a", "-shortest", "-c:v", "libx264", "-preset", "medium", "-crf", str(crf), "-pix_fmt", "yuv420p", "-x264-params", f"ipratio=1.0:pbratio=1.0:keyint={int(DUR*FPS)}:scenecut=0:mbtree=0:aq-mode=0",
         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", tmp], stdin=subprocess.PIPE)
     for i in range(int(DUR * FPS)): p.stdin.write(frame(i / FPS).tobytes())
     p.stdin.close(); assert p.wait() == 0; os.replace(tmp, out)
