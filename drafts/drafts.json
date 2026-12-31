@@ -65,7 +65,7 @@
     "status": "scheduled",
     "sent_at": "2026-12-29T10:52+05:30",
     "cover_ms": 6500,
-    "post_at": "2027-03-12T18:00"
+    "post_at": "2027-03-17T18:00"
   },
   {
     "slug": "reverie-whale",
@@ -82,8 +82,9 @@
     "kind": "classic",
     "title": "The sole cause of man's unhappiness is that he does not know how to stay quietly in his room. (Blaise Pascal)",
     "caption": "“The sole cause of man’s unhappiness is that he does not know how to stay quietly in his room.”\n\nBlaise Pascal, Pensées\n\nThe chair was warm. The tea was still hot. And he went out to sea anyway.\n\nFollow @penorga for more.\n\n#blaisepascal #philosophy #solitude #stayinghome #quotes #penorga",
-    "status": "waiting",
+    "status": "scheduled",
     "sent_at": "2026-12-31T11:00+05:30",
-    "cover_ms": 5200
+    "cover_ms": 5200,
+    "post_at": "2027-03-12T18:00"
   }
 ]
